@@ -10,7 +10,9 @@ tools/gh-cli/
 tools/gh-cli.zip
 
 # Private local game assets are intentionally not published.
-assets/
+assets/source/
+assets/images/stickers/extracted/
+assets/images/stickers.pdf
 
 # Original source copies kept in the local project folder.
 # The web game uses the copies under assets/.
