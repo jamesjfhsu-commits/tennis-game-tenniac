@@ -1,0 +1,245 @@
+:root {
+  color-scheme: light;
+  --ink: #16201b;
+  --muted: #647068;
+  --panel: #fffdf7;
+  --line: #d9dfd3;
+  --court: #4b9d68;
+  --court-deep: #2f6f53;
+  --clay: #d56f3f;
+  --gold: #f2b441;
+  --blue: #2877c9;
+  --danger: #df4a2e;
+  --shadow: 0 18px 45px rgba(29, 53, 42, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family:
+    "Microsoft JhengHei",
+    "Noto Sans TC",
+    system-ui,
+    sans-serif;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.42)),
+    repeating-linear-gradient(135deg, #edf6e5 0 18px, #f8f2dc 18px 36px);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 290px minmax(360px, 1fr) 260px;
+  gap: 18px;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.hud-panel,
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hud-panel > div,
+.skill-list,
+.sticker-book {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.94);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--clay);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.stats-grid,
+.scoreboard {
+  display: grid;
+  gap: 12px;
+}
+
+.stats-grid div,
+.scoreboard div {
+  display: grid;
+  gap: 6px;
+}
+
+.stats-grid span,
+.scoreboard span,
+.skill span,
+.sticker-book p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+meter {
+  width: 100%;
+  height: 12px;
+}
+
+.scoreboard {
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+
+.scoreboard strong {
+  font-size: 26px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button,
+.sticker-book a {
+  min-height: 44px;
+  border: 1px solid #b7c4b7;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+.sticker-book a:hover {
+  border-color: var(--court-deep);
+  background: #f5fbf0;
+}
+
+#startBtn {
+  color: #fff;
+  border-color: var(--court-deep);
+  background: var(--court-deep);
+}
+
+.court-wrap {
+  position: relative;
+  display: grid;
+  min-height: calc(100vh - 36px);
+  align-items: center;
+}
+
+canvas {
+  width: 100%;
+  max-height: calc(100vh - 36px);
+  aspect-ratio: 12 / 7;
+  border: 8px solid #fff;
+  border-radius: 8px;
+  background: var(--court);
+  box-shadow: var(--shadow);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  min-width: min(520px, calc(100% - 32px));
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(22, 32, 27, 0.72);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.skill-list {
+  display: grid;
+  gap: 10px;
+}
+
+.skill {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+}
+
+.skill.is-ready {
+  border-color: var(--gold);
+  background: #fff7dd;
+}
+
+.skill.is-locked {
+  color: #7a827d;
+  background: #f3f4f1;
+}
+
+.sticker-book {
+  display: grid;
+  gap: 12px;
+}
+
+.sticker-book a {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+}
+
+@media (max-width: 1050px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .court-wrap {
+    min-height: auto;
+  }
+
+  canvas {
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 10px;
+  }
+
+  .controls,
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}

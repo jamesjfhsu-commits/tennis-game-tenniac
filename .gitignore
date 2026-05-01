@@ -1,0 +1,18 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dependencies and logs
+node_modules/
+npm-debug.log*
+tools/gh-cli/
+tools/gh-cli.zip
+
+# Private local game assets are intentionally not published.
+assets/
+
+# Original source copies kept in the local project folder.
+# The web game uses the copies under assets/.
+00_網球愛客貼圖115.pdf
+20260121 網球podcast 配樂 3.wav

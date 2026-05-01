@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>網球之王：大滿貫征途</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hud-panel">
+        <div>
+          <p class="eyebrow">Grand Slam Road</p>
+          <h1>網球之王：大滿貫征途</h1>
+        </div>
+
+        <div class="stats-grid" aria-label="角色狀態">
+          <div>
+            <span>體力</span>
+            <strong id="staminaText">100</strong>
+            <meter id="staminaMeter" min="0" max="100" value="100"></meter>
+          </div>
+          <div>
+            <span>心情</span>
+            <strong id="moraleText">80</strong>
+            <meter id="moraleMeter" min="0" max="100" value="80"></meter>
+          </div>
+          <div>
+            <span>能量</span>
+            <strong id="energyText">0</strong>
+            <meter id="energyMeter" min="0" max="100" value="0"></meter>
+          </div>
+        </div>
+
+        <div class="scoreboard" aria-label="比分">
+          <div>
+            <span>玩家</span>
+            <strong id="playerScore">0</strong>
+          </div>
+          <div>
+            <span>對手</span>
+            <strong id="opponentScore">0</strong>
+          </div>
+          <div>
+            <span>關卡</span>
+            <strong id="stageName">新手硬地</strong>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" type="button">開始比賽</button>
+          <button id="trainingBtn" type="button">五球試打</button>
+          <button id="recoverBtn" type="button">恢復休息</button>
+          <button id="musicBtn" type="button">播放音樂</button>
+        </div>
+      </section>
+
+      <section class="court-wrap">
+        <canvas id="gameCanvas" width="960" height="560" aria-label="網球小遊戲畫面"></canvas>
+        <div id="message" class="message">按「開始比賽」進入橫式球場</div>
+      </section>
+
+      <section class="side-panel">
+        <div class="skill-list" aria-label="技能">
+          <h2>絕招</h2>
+          <button class="skill" data-skill="power" type="button">
+            <strong>1 強力抽球</strong>
+            <span>依落點打出正拍或反拍</span>
+          </button>
+          <button class="skill" data-skill="fire" type="button">
+            <strong>2 怒火發球</strong>
+            <span>需要 70 能量</span>
+          </button>
+          <button class="skill" data-skill="cool" type="button">
+            <strong>3 冷靜截擊</strong>
+            <span>需要 35 能量</span>
+          </button>
+          <button class="skill" data-skill="smash" type="button">
+            <strong>4 動態跳殺</strong>
+            <span>需要 55 能量</span>
+          </button>
+        </div>
+
+        <div class="sticker-book">
+          <h2>操作</h2>
+          <p>滑鼠移動角色，左鍵點擊揮拍。靠近網前可截擊，技能可點右側按鈕或按 1-4。</p>
+          <p>公開分享版不包含私人圖片與音樂素材，缺少素材時會自動使用繪製角色與簡單音效。</p>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bgm" src="assets/audio/bgm.wav" loop preload="auto"></audio>
+    <script src="src/game.js"></script>
+  </body>
+</html>
