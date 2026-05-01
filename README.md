@@ -1,6 +1,7 @@
 # 網球之王：大滿貫征途
 
-2D 網球小遊戲。公開 GitHub Pages 版本不包含私人圖片與音樂素材，遊戲會自動使用 Canvas 繪製角色與簡單音效作為替代。
+2D 網球小遊戲。公開 GitHub Pages 版本採用相同的遊戲邏輯與操作。
+當公開部署缺少私人圖片與音樂素材時，遊戲會自動使用 Canvas 繪製角色與簡單音效，但比賽規則、關卡與控制方式保持一致。
 
 ## 啟動方式
 
@@ -43,3 +44,7 @@ http://localhost:4173
 ```powershell
 node tools/extract-pdf-images.mjs
 ```
+
+## GitHub Pages 部署
+
+若要將遊戲部署到 GitHub Pages，建議參考 `docs/deploy.md` 的詳細說明。這裡會說明根目錄或 `docs/` 資料夾部署方式，以及如何讓公開版本和本機版本保持一致。

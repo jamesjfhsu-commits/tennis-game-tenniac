@@ -20,6 +20,11 @@ const ui = {
   skills: [...document.querySelectorAll(".skill")],
 };
 
+ui.bgm.addEventListener("error", () => {
+  musicUnavailable = true;
+  ui.musicBtn.textContent = "音樂未提供";
+});
+
 const court = { x: 78, y: 112, w: 804, h: 336 };
 
 const stages = [
